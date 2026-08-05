@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Lab — English Units 1–16</title>
+<style>
+:root{
+  --ink:#12201C;
+  --paper:#F1F4EF;
+  --card:#FFFFFF;
+  --forest:#17594A;
+  --forest-soft:#E3ECE7;
+  --ochre:#C98A12;
+  --muted:#69796F;
+  --line:#D5DED8;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+header.top{
+  position:sticky;top:0;z-index:30;
+  background:var(--forest);
+  color:#F1F4EF;
+  border-bottom:3px solid var(--ochre);
+}
+.top-inner{
+  max-width:1180px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.brand{font-family:var(--display);font-size:20px;letter-spacing:.2px;margin-right:auto}
+.brand small{
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;opacity:.75;margin-top:2px
+}
+.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.controls label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;opacity:.9
+}
+.controls input[type=range]{width:96px;accent-color:var(--ochre)}
+.layout{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:196px 1fr;gap:34px}
+nav.rail{position:sticky;top:78px;align-self:start;padding:26px 0 40px;max-height:calc(100vh - 90px);overflow:auto}
+.rail-title{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px
+}
+.chip{
+  display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;
+  background:none;border:0;border-left:2px solid var(--line);
+  padding:6px 10px;cursor:pointer;color:var(--ink);font-family:var(--body);font-size:13px;line-height:1.35
+}
+.chip .n{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:16px}
+.chip:hover{background:var(--forest-soft)}
+.chip[aria-current="true"]{border-left:2px solid var(--forest);background:var(--forest-soft);font-weight:600}
+.chip[aria-current="true"] .n{color:var(--forest)}
+.chip.done .n::after{content:"·";color:var(--ochre)}
+main{padding:30px 0 90px;min-width:0}
+.unit-head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--forest);display:flex;gap:12px;align-items:center
+}
+.eyebrow .pages{color:var(--muted)}
+h1{font-family:var(--display);font-size:clamp(30px,4.6vw,46px);line-height:1.08;margin:10px 0 8px;font-weight:600}
+.topics{color:var(--muted);font-size:15px;max-width:60ch;margin:0}
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 16px;font-weight:500
+}
+h3{font-family:var(--display);font-size:22px;margin:0 0 6px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:20px 22px;margin-bottom:16px}
+.rule{font-size:15px;margin:0 0 14px;max-width:66ch}
+.rule b{background:linear-gradient(transparent 62%,#F5DFA6 62%);font-weight:600}
+ul.ex{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.ex li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:9px 0;border-bottom:1px solid var(--line);font-size:15px
+}
+ul.ex li em{color:var(--forest);font-style:italic;font-weight:600}
+.say{
+  flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--forest);cursor:pointer;font-size:11px;line-height:1;
+  display:flex;align-items:center;justify-content:center;margin-top:2px
+}
+.say:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+.note{
+  font-size:13.5px;color:var(--muted);border-left:2px solid var(--ochre);
+  padding:2px 0 2px 12px;margin:14px 0 0;max-width:62ch
+}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:0 24px}
+.vocab .w{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)
+}
+.vocab .w strong{font-size:15px;display:block}
+.vocab .w span{font-size:13.5px;color:var(--muted);display:block}
+.lab{background:var(--ink);color:#E6EDE8;border-radius:3px;overflow:hidden}
+.lab-bar{
+  display:flex;align-items:center;gap:12px;padding:14px 20px;
+  background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap
+}
+.lab-bar .title{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-right:auto;opacity:.7}
+.btn{
+  font-family:var(--body);font-size:13px;font-weight:600;padding:7px 15px;border-radius:2px;
+  border:1px solid var(--forest);background:var(--forest);color:#fff;cursor:pointer
+}
+.btn:hover{background:#1d6d5b;border-color:#1d6d5b}
+.btn.ghost{background:transparent;color:#E6EDE8;border-color:rgba(255,255,255,.3)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.light{background:transparent;color:var(--forest);border-color:var(--line)}
+.btn.light:hover{background:var(--forest-soft)}
+.script{padding:8px 20px 20px}
+.script.hidden .line .t{filter:blur(5px);user-select:none}
+.line{
+  display:flex;gap:14px;padding:8px 12px;margin:2px -12px;border-radius:2px;cursor:pointer;
+  border-left:2px solid transparent
+}
+.line:hover{background:rgba(255,255,255,.06)}
+.line .sp{font-family:var(--mono);font-size:11px;color:var(--ochre);min-width:26px;padding-top:3px}
+.line .t{font-size:15.5px;line-height:1.55}
+.line.active{background:rgba(201,138,18,.16);border-left-color:var(--ochre)}
+.dictation{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.dictation input{
+  flex:1;min-width:230px;font-family:var(--body);font-size:15px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink)
+}
+.dictation input:focus{outline:2px solid var(--forest);outline-offset:1px}
+.verdict{font-size:14px;margin:10px 0 0;min-height:20px}
+.verdict.ok{color:var(--forest);font-weight:600}
+.verdict.no{color:#A2401F}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0 0 10px;font-size:15px}
+.q p .num{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{
+  font-family:var(--body);font-size:14px;padding:6px 13px;border:1px solid var(--line);
+  background:var(--card);border-radius:2px;cursor:pointer;color:var(--ink)
+}
+.opt:hover{border-color:var(--forest)}
+.opt.right{background:var(--forest);border-color:var(--forest);color:#fff}
+.opt.wrong{background:#F6E3DC;border-color:#C4785C;color:#8C3A1B}
+.opt:disabled{cursor:default;opacity:.85}
+.tasks{list-style:none;margin:0;padding:0;counter-reset:t}
+.tasks li{
+  counter-increment:t;padding:11px 0 11px 34px;border-bottom:1px solid var(--line);
+  position:relative;font-size:15px;max-width:70ch
+}
+.tasks li:last-child{border-bottom:0}
+.tasks li::before{
+  content:counter(t);position:absolute;left:0;top:11px;
+  font-family:var(--mono);font-size:11px;color:var(--ochre)
+}
+.footbar{display:flex;gap:12px;align-items:center;padding-top:26px;flex-wrap:wrap}
+.footbar .spacer{margin-left:auto}
+.hidden-el{display:none}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:0}
+  nav.rail{position:static;max-height:none;padding:16px 0 0;overflow:visible}
+  .rail-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+  .chip{width:auto;flex:none;border-left:0;border-bottom:2px solid var(--line);white-space:nowrap}
+  .chip[aria-current="true"]{border-left:0;border-bottom:2px solid var(--forest)}
+  .chip .label{display:none}
+  .brand small{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  main{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Listening Lab<small>English course · units 1–16</small></div>
+    <div class="controls">
+      <label>Speed <input id="rate" type="range" min="0.6" max="1.15" step="0.05" value="0.92"><span id="rateVal" style="font-family:var(--mono);font-size:11px">0.92</span></label>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="rail">
+    <div class="rail-title">Units</div>
+    <div class="rail-list" id="rail"></div>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const UNITS = [
+{
+ n:1,pages:"2–7",title:"That's my kind of friend!",
+ topics:"Personality types and qualities; relationships; likes and dislikes. Speaking: describing personalities, expressing likes and dislikes, agreeing and disagreeing, complaining.",
+ grammar:[
+  {h:"Relative pronouns as subjects and objects",
+   rule:"Use <b>who</b>, <b>that</b> or <b>which</b> to join two ideas about the same person or thing. When the pronoun does the action, it is the <b>subject</b> and you must keep it. When the pronoun receives the action, it is the <b>object</b> and you can leave it out.",
+   ex:["I like people <em>who</em> are honest with me.","I can't stand friends <em>that</em> talk about themselves all the time.","She's the kind of person (<em>who</em>) you can call at 3 a.m.","Those are the qualities (<em>that</em>) I look for in a partner."],
+   note:"Use who for people, which for things. That works for both, but not after a comma."},
+  {h:"It clauses + adverbial clauses with when",
+   rule:"To say how a situation makes you feel, use <b>It + verb + when...</b> or <b>I love / hate it when...</b>",
+   ex:["<em>It bothers me when</em> my friends arrive late.","<em>It makes me happy when</em> someone remembers my birthday.","<em>I hate it when</em> people check their phone during dinner.","<em>It's annoying when</em> a friend cancels at the last minute."],
+   note:"After love, hate, like and can't stand you need the word it: I hate it when... (not I hate when)."}
+ ],
+ vocab:[["outgoing","enjoys meeting new people"],["easygoing","relaxed, not easily upset"],["stubborn","never changes their mind"],["reliable","always does what they promise"],["supportive","helps you when things are hard"],["modest","doesn't talk about how good they are"],["generous","gives time and money to others"],["temperamental","moods change very quickly"]],
+ listening:{title:"Two friends talk about a new coworker",
+  script:[["A","So, how's the new guy in your team?"],["B","Daniel? He's the kind of person who makes everyone feel comfortable."],["A","That's lucky. Your last coworker was pretty difficult, wasn't he?"],["B","Terrible. It bothered me when he took credit for my work."],["A","I hate it when people do that."],["B","Daniel is completely different. He's someone I can trust with anything."],["A","Is he outgoing?"],["B","Not really. He's quiet, but he's very supportive. That matters more to me."]],
+  qs:[
+   {q:"What does B like most about Daniel?",o:["He is very funny","He makes people feel comfortable","He is the manager"],a:1},
+   {q:"What was the problem with the last coworker?",o:["He arrived late","He was too quiet","He took credit for B's work"],a:2},
+   {q:"Is Daniel outgoing?",o:["No, he is quiet but supportive","Yes, very outgoing","He is outgoing at parties only"],a:0}],
+  dict:"He's someone I can trust with anything."},
+ practice:[
+  {q:"I don't like people ___ interrupt me.",o:["who","which","whose"],a:0},
+  {q:"That's the restaurant ___ we went to last year.",o:["who","that","what"],a:1},
+  {q:"___ me when people are rude to waiters.",o:["It bothers","It bother","Bothers"],a:0},
+  {q:"I hate ___ my train is late.",o:["when it","it when","that when"],a:1}],
+ speaking:["Describe three qualities you look for in a friend. Use who or that in every sentence.","Complete these out loud: It bothers me when... / It makes me happy when... / I can't stand it when...","Describe a person you know using two relative clauses, but don't say the name."]
+},
+{
+ n:2,pages:"8–13",title:"Working 9 to 5",
+ topics:"Jobs; career benefits; job skills; summer jobs. Speaking: talking about possible careers, describing jobs, deciding between two jobs.",
+ grammar:[
+  {h:"Gerund phrases as subjects and objects",
+   rule:"A gerund is <b>verb + -ing</b> used as a noun. It can be the <b>subject</b> of a sentence, or the <b>object</b> of a verb or a preposition. After a preposition, always use the gerund.",
+   ex:["<em>Working</em> with children is very rewarding.","<em>Being</em> a nurse means <em>helping</em> people every day.","I'm interested in <em>working</em> abroad.","I couldn't stand <em>sitting</em> at a desk for ten hours."],
+   note:"A gerund subject takes a singular verb: Working long hours is hard (not are hard)."},
+  {h:"Comparisons",
+   rule:"Compare <b>adjectives</b> (more ... than / as ... as), <b>nouns</b> (more/less + noun than), <b>verbs</b> (verb + more/less than) and <b>past participles</b> (better/worse paid than).",
+   ex:["A programmer's job is <em>more flexible than</em> a teacher's.","Nurses have <em>less free time than</em> office workers.","Salespeople <em>travel more than</em> accountants do.","Teachers aren't <em>as well paid as</em> engineers."],
+   note:"With short adjectives use -er: safer than, harder than. With long adjectives use more: more stressful than."}
+ ],
+ vocab:[["challenging","difficult in an interesting way"],["rewarding","gives you a good feeling"],["stressful","causes worry and pressure"],["flexible hours","you choose when to work"],["benefits","extras like health insurance"],["salary","the money you earn each month"],["deadline","the day something must be finished"],["shift","a fixed period of work, e.g. 6 a.m.–2 p.m."]],
+ listening:{title:"Choosing between two job offers",
+  script:[["A","I got two offers, and I have to answer by Friday."],["B","Nice problem to have. What are they?"],["A","One is a bank. The salary is much better than the other one."],["B","And the second?"],["A","A small design studio. The pay isn't as good, but the hours are flexible."],["B","Working in a studio sounds more creative."],["A","It is. But sitting in an office all day doesn't scare me either."],["B","Money isn't everything. Which one will you still enjoy in two years?"]],
+  qs:[
+   {q:"What is better about the bank job?",o:["The salary","The hours","The location"],a:0},
+   {q:"What is the advantage of the studio?",o:["Better benefits","Flexible hours","Shorter contract"],a:1},
+   {q:"What does B suggest A should think about?",o:["Which job pays more","Which job is closer","Which job A will still enjoy later"],a:2}],
+  dict:"The pay isn't as good, but the hours are flexible."},
+ practice:[
+  {q:"___ with people every day is exhausting.",o:["Work","Working","To working"],a:1},
+  {q:"I'm not interested in ___ overtime.",o:["work","to work","working"],a:2},
+  {q:"A nurse works ___ than a receptionist.",o:["harder","more hard","hardest"],a:0},
+  {q:"Teachers aren't ___ well paid ___ doctors.",o:["so / than","as / as","more / than"],a:1}],
+ speaking:["Compare two jobs you know using four different comparisons.","Finish these sentences: Working from home is... / I'm good at... / I couldn't stand...","Describe your dream job in five sentences, starting three of them with a gerund."]
+},
+{
+ n:3,pages:"16–21",title:"Lend a hand",
+ topics:"Favors; formal and informal requests; messages. Speaking: making direct and indirect requests, accepting and declining requests.",
+ grammar:[
+  {h:"Requests with modals, if clauses and gerunds",
+   rule:"<b>Could / Would you...?</b> is more polite than <b>Can you...?</b> Use <b>Would you mind + -ing?</b> and <b>Do you mind if I...?</b> for the most polite requests.",
+   ex:["<em>Could you</em> give me a hand with these boxes?","<em>Would you mind</em> turning the music down?","<em>Do you mind if I</em> borrow your charger?","<em>Is it OK if I</em> leave an hour early?"],
+   note:"Careful: the answer to Would you mind...? is No, not at all when you accept."},
+  {h:"Indirect requests",
+   rule:"Indirect requests are longer and softer. After the first part, use <b>normal word order</b>, not question order.",
+   ex:["<em>Could you tell me where</em> the meeting room is?","<em>Can you ask her if</em> she can call me back?","<em>I was wondering if you could</em> send me the file.","<em>Would it be possible to</em> change the appointment?"],
+   note:"Say Could you tell me where it is? — not where is it. The question is already in the first part."}
+ ],
+ vocab:[["favor","something kind you do for someone"],["lend / borrow","give temporarily / take temporarily"],["drop off","leave something somewhere"],["pick up","collect something or someone"],["turn down","lower the volume"],["give someone a hand","help someone"],["run an errand","do a short practical task"],["owe","need to pay or return something"]],
+ listening:{title:"A neighbor asks for help",
+  script:[["A","Hi, Marta. Sorry to bother you. Would you mind doing me a favor?"],["B","Not at all. What do you need?"],["A","I was wondering if you could water my plants next week."],["B","Sure. Are you going away?"],["A","Yes, to my sister's wedding. And could you tell me where the nearest post office is?"],["B","Two blocks down, next to the pharmacy. Do you want me to pick up your mail too?"],["A","That would be amazing. I owe you one."],["B","Don't worry about it. Just bring me some cake."]],
+  qs:[
+   {q:"What is the first favor?",o:["Watering the plants","Picking up the mail","Buying a cake"],a:0},
+   {q:"Why is A going away?",o:["For work","For a wedding","For a holiday at the beach"],a:1},
+   {q:"What does B offer to do?",o:["Drive A to the airport","Clean the flat","Pick up the mail"],a:2}],
+  dict:"I was wondering if you could water my plants next week."},
+ practice:[
+  {q:"Would you mind ___ me a hand?",o:["give","to give","giving"],a:2},
+  {q:"Could you tell me where ___?",o:["is the station","the station is","is station"],a:1},
+  {q:"Do you mind ___ I open the window?",o:["if","that","when"],a:0},
+  {q:"'Would you mind waiting?' — '___'",o:["Yes, of course","No, not at all","Yes, please"],a:1}],
+ speaking:["Ask three favors: one to a friend, one to your boss, one to a stranger. Change the level of politeness.","Decline a request politely and give a reason.","Leave a voice message asking a colleague to do two things for you."]
+},
+{
+ n:4,pages:"22–27",title:"What happened?",
+ topics:"The media; news stories; exceptional events. Speaking: narrating a story, describing events and experiences in the past.",
+ grammar:[
+  {h:"Past continuous vs. simple past",
+   rule:"Use the <b>past continuous</b> for a longer action in progress, and the <b>simple past</b> for the short action that interrupts it. Use <b>while</b> with the long action and <b>when</b> with the short one.",
+   ex:["I <em>was walking</em> home <em>when</em> I <em>saw</em> the accident.","<em>While</em> we <em>were having</em> dinner, the lights <em>went</em> out.","She <em>was working</em> late, so she <em>missed</em> the last bus.","It <em>was raining</em> hard when the game <em>started</em>."],
+   note:"The past continuous sets the scene. The simple past moves the story forward."},
+  {h:"Past perfect",
+   rule:"Use the <b>past perfect (had + past participle)</b> for the action that happened <b>first</b>, before another past action.",
+   ex:["By the time I arrived, the train <em>had left</em>.","I couldn't pay because I <em>had forgotten</em> my wallet.","She <em>had already seen</em> the film, so we watched another one.","When we got to the hotel, they <em>had given</em> our room to someone else."],
+   note:"Only use the past perfect when the order of events is important or surprising."}
+ ],
+ vocab:[["witness","a person who saw the event"],["crash","a violent accident"],["break down","stop working (a car, a machine)"],["get lost","not know where you are"],["robbery","the crime of stealing from a place"],["flat tire","a wheel with no air"],["storm","very bad weather with wind and rain"],["on my way","during the trip to somewhere"]],
+ listening:{title:"A story about a lost passport",
+  script:[["A","You look tired. What happened?"],["B","We almost missed our flight yesterday."],["A","Again? Why?"],["B","We were driving to the airport when the car broke down."],["A","Oh no. And then?"],["B","We took a taxi, but when we got there, I realized I had left my passport at home."],["A","Seriously? So what did you do?"],["B","My brother brought it. By the time he arrived, they had already closed the gate. We flew the next morning."]],
+  qs:[
+   {q:"What happened on the way to the airport?",o:["They got lost","The car broke down","There was a storm"],a:1},
+   {q:"What had B forgotten?",o:["The tickets","The suitcase","The passport"],a:2},
+   {q:"Did they take the flight?",o:["No, they flew the next morning","Yes, at the last minute","No, they cancelled the trip"],a:0}],
+  dict:"When we got there, I realized I had left my passport at home."},
+ practice:[
+  {q:"I ___ TV when the phone rang.",o:["watched","was watching","had watched"],a:1},
+  {q:"While she ___, someone stole her bag.",o:["was sleeping","slept","had slept"],a:0},
+  {q:"By the time we arrived, the show ___.",o:["started","was starting","had started"],a:2},
+  {q:"He was hungry because he ___ breakfast.",o:["didn't have","hadn't had","wasn't having"],a:1}],
+ speaking:["Tell the story of the worst trip you have had. Use while, when and by the time.","Describe a news story from this week in six sentences.","Explain a time you were late. Say what had happened before."]
+},
+{
+ n:5,pages:"30–35",title:"Expanding your horizons",
+ topics:"Cultural comparisons and culture shock; moving abroad; emotions; customs; tourism and travel abroad. Speaking: talking about moving abroad, expressing emotions, describing cultural expectations, giving advice.",
+ grammar:[
+  {h:"Noun phrases containing relative clauses",
+   rule:"Start a sentence with a noun phrase like <b>One thing (that) you should know</b> or <b>Something (that) I love</b>, then continue with <b>is that...</b>",
+   ex:["<em>One thing you should know</em> is that people arrive late here.","<em>Something I miss</em> is my mother's cooking.","<em>The hardest thing about moving</em> was making new friends.","<em>One custom that surprised me</em> is greeting with a kiss."],
+   note:"When the pronoun is the object of the clause you can leave it out: One thing (that) I noticed..."},
+  {h:"Expectations",
+   rule:"To talk about rules of behavior use <b>It's the custom to</b>, <b>You're (not) supposed to</b>, <b>You're expected to</b>, <b>It's (not) acceptable to</b>.",
+   ex:["<em>It's the custom to</em> bring a small gift.","You're <em>not supposed to</em> tip in Japan.","You're <em>expected to</em> arrive on time for a business meeting.","<em>It's not acceptable to</em> ask about someone's salary."],
+   note:"You're not supposed to = it's against the rules. You don't have to = it's optional."}
+ ],
+ vocab:[["culture shock","the stress of a new culture"],["homesick","sad because you miss home"],["tip","extra money for service"],["greet","say hello to someone"],["punctual","always on time"],["custom","a normal habit in a culture"],["adapt","change to fit a new situation"],["polite","showing good manners"]],
+ listening:{title:"Six months in Tokyo",
+  script:[["A","How are you finding life in Tokyo?"],["B","Better now, but the first month was hard. I had serious culture shock."],["A","What surprised you most?"],["B","One thing you should know is that you're not supposed to talk loudly on the train."],["A","Really? Nobody?"],["B","Nobody. And you're expected to be extremely punctual. Two minutes late is late."],["A","Do you tip in restaurants?"],["B","No, it's not acceptable. The first time I tried, the waiter ran after me to return the money."]],
+  qs:[
+   {q:"How was B's first month?",o:["Easy and fun","Hard, with culture shock","Boring"],a:1},
+   {q:"What are you not supposed to do on the train?",o:["Eat food","Talk loudly","Stand up"],a:1},
+   {q:"What happened when B left a tip?",o:["The waiter said thank you","Nothing happened","The waiter returned the money"],a:2}],
+  dict:"You're not supposed to talk loudly on the train."},
+ practice:[
+  {q:"One thing I love about this city ___ the food.",o:["is","are","it is"],a:0},
+  {q:"You're not ___ to take photos in the museum.",o:["supposed","expected of","custom"],a:0},
+  {q:"It's the custom ___ shake hands here.",o:["for","to","of"],a:1},
+  {q:"___ I miss most is the weather.",o:["Thing that","Something what","The thing that"],a:2}],
+  speaking:["Give three pieces of advice to a person moving to your city.","Describe two customs from your country that could surprise a foreigner.","Talk about a moment when you felt homesick or out of place."]
+},
+{
+ n:6,pages:"36–41",title:"That needs fixing",
+ topics:"Consumer complaints; everyday problems; problems with electronics; repairs. Speaking: describing problems, making complaints, explaining something that needs to be done.",
+ grammar:[
+  {h:"Describing problems with past participles and nouns",
+   rule:"Describe damage with <b>be + past participle</b> (it's cracked) or with <b>a noun</b> (there's a crack in it).",
+   ex:["The screen <em>is cracked</em>. / There's <em>a crack</em> in the screen.","My jacket <em>is torn</em>. / There's <em>a tear</em> in my jacket.","The table <em>is scratched</em>. / There are <em>scratches</em> on the table.","The battery <em>is dead</em> and the charger <em>is broken</em>."],
+   note:"Common pairs: cracked/a crack, torn/a tear, scratched/a scratch, stained/a stain, dented/a dent."},
+  {h:"need + gerund, need + passive infinitive, keep + gerund",
+   rule:"<b>Needs + -ing</b> and <b>needs to be + past participle</b> mean the same thing. <b>Keeps + -ing</b> means a problem repeats.",
+   ex:["This laptop <em>needs fixing</em>.","This laptop <em>needs to be fixed</em>.","The windows <em>need cleaning</em> before the party.","My phone <em>keeps freezing</em> when I open the camera."],
+   note:"Needs fixing is more informal and very common in speech."}
+ ],
+ vocab:[["cracked","broken with a line in it"],["scratched","with thin marks on the surface"],["dented","pushed in, not flat"],["stained","with a mark from liquid"],["leaking","letting water or air escape"],["loose","not tight or firm"],["worn out","old and no longer usable"],["refund","money given back to you"]],
+ listening:{title:"Returning a laptop",
+  script:[["A","Good morning. How can I help you?"],["B","I bought this laptop three weeks ago and it keeps shutting down."],["A","I see. Does it happen when the battery is low?"],["B","No, it happens all the time. And there's a scratch on the screen. It was there in the box."],["A","OK. Do you have the receipt?"],["B","Here. I'd like a refund, not a repair."],["A","I understand, but after two weeks it needs to be checked by our technician first."],["B","How long does that take?"],["A","Five working days. If we can't fix it, you get your money back."]],
+  qs:[
+   {q:"What is wrong with the laptop?",o:["It keeps shutting down","The keyboard is broken","It is too slow"],a:0},
+   {q:"What does B want?",o:["A repair","A refund","A new charger"],a:1},
+   {q:"What must happen first?",o:["B must call the brand","A technician must check it","B must buy insurance"],a:1}],
+  dict:"It needs to be checked by our technician first."},
+ practice:[
+  {q:"My phone screen is ___.",o:["crack","cracked","cracking"],a:1},
+  {q:"These shoes need ___.",o:["repair","to repair","repairing"],a:2},
+  {q:"The tap keeps ___.",o:["leak","leaking","to leak"],a:1},
+  {q:"The car needs to ___ washed.",o:["be","been","being"],a:0}],
+ speaking:["Describe five problems in your house right now using needs + -ing.","Role-play: complain about a product in a shop and ask for a refund.","Explain a problem with your phone or computer to a technician."]
+},
+{
+ n:7,pages:"44–49",title:"What can we do?",
+ topics:"The environment; global challenges; current issues. Speaking: identifying and describing problems, coming up with solutions.",
+ grammar:[
+  {h:"Passive in the present continuous and present perfect",
+   rule:"Use the passive when the action matters more than the person doing it. <b>is/are being + past participle</b> (now) and <b>has/have been + past participle</b> (up to now).",
+   ex:["Thousands of trees <em>are being cut down</em> every day.","Our rivers <em>are being polluted</em> by factories.","Too much plastic <em>has been thrown</em> into the ocean.","Many species <em>have been lost</em> in the last fifty years."],
+   note:"Add by + person only when that information is useful."},
+  {h:"Prepositions of cause and infinitive clauses",
+   rule:"Give causes with <b>because of, due to, as a result of, through</b> + a noun phrase. Give solutions with <b>To + verb</b> or <b>One way to... is to...</b>",
+   ex:["Air quality is getting worse <em>because of</em> traffic.","Many fires start <em>as a result of</em> high temperatures.","<em>To reduce</em> waste, we should repair things instead of buying new ones.","<em>One way to save water is to</em> take shorter showers."],
+   note:"After because of / due to use a noun: because of the rain. After because use a full clause: because it rained."}
+ ],
+ vocab:[["waste","material we throw away"],["pollution","dirty air, water or land"],["drought","a long period without rain"],["recycle","use materials again"],["endangered","at risk of disappearing"],["litter","rubbish left in a public place"],["shortage","not enough of something"],["renewable","energy that never runs out"]],
+ listening:{title:"Planning a campus project",
+  script:[["A","We need one clear problem for the project, not ten."],["B","What about water? A lot of water is being wasted in the science building."],["A","Do we have numbers?"],["B","Yes. Six taps have been left running at night for weeks."],["A","That's because of the old sensors. They were installed in 2009."],["B","So one way to fix it is to replace the sensors."],["A","That costs money. To convince the university, we need to show how much they'd save."],["B","Good point. I'll prepare the numbers before Friday."]],
+  qs:[
+   {q:"What problem do they choose?",o:["Water being wasted","Plastic in the cafeteria","Air pollution"],a:0},
+   {q:"Why are the taps left running?",o:["Students forget","The sensors are old","The building is always open"],a:1},
+   {q:"What does A say they need?",o:["More volunteers","A new building","Numbers about money saved"],a:2}],
+  dict:"A lot of water is being wasted in the science building."},
+ practice:[
+  {q:"The forest ___ destroyed right now.",o:["is being","has been being","is been"],a:0},
+  {q:"Too much energy ___ wasted this year.",o:["has been","is being been","have been"],a:0},
+  {q:"The flight was cancelled ___ the storm.",o:["because","because of","so"],a:1},
+  {q:"___ save money, turn off the lights.",o:["For","To","At"],a:1}],
+ speaking:["Describe two environmental problems in your city and one solution for each.","Use the passive to explain what is being done about traffic where you live.","Give a one-minute talk: One way to reduce waste is to..."]
+},
+{
+ n:8,pages:"50–55",title:"Never stop learning",
+ topics:"Education; learner choices; strategies for learning; life skills. Speaking: asking about preferences, discussing different skills to be learned, talking about learning methods and life skills.",
+ grammar:[
+  {h:"would rather and would prefer",
+   rule:"<b>Would rather</b> is followed by the <b>base verb</b>. <b>Would prefer</b> is followed by <b>to + verb</b> or a <b>noun</b>. Both express preference.",
+   ex:["I'd <em>rather study</em> online than travel to a classroom.","I'd <em>prefer to take</em> an evening course.","I'd <em>prefer</em> a small group.","I'd rather <em>not</em> speak in front of the class today."],
+   note:"For comparison, rather uses than: I'd rather read than watch TV. Prefer uses to: I prefer reading to watching TV."},
+  {h:"by + gerund",
+   rule:"Use <b>by + verb -ing</b> to explain the <b>method</b>: how you do something.",
+   ex:["You can improve your listening <em>by watching</em> series in English.","I learned the software <em>by making</em> a lot of mistakes.","She passed the exam <em>by practicing</em> twenty minutes a day.","You get better at speaking <em>by speaking</em>, not by reading grammar."],
+   note:"By answers How? Don't confuse it with for + -ing, which explains the purpose of an object."}
+ ],
+ vocab:[["skill","something you learn to do well"],["take up","start a new activity"],["get the hang of","start to do something well"],["practice","repeat to improve"],["keep track of","follow the progress of something"],["motivated","having a reason to continue"],["tutorial","a short lesson, often a video"],["review","study again what you learned"]],
+ listening:{title:"Two ways to learn",
+  script:[["A","How's your Portuguese going?"],["B","Slowly. I'd rather learn with a teacher, but the classes are at 7 a.m."],["A","That's brutal. I learned mine by watching Brazilian series with subtitles."],["B","Does that really work?"],["A","For listening, yes. But I'd prefer to have a teacher for grammar. You need someone to correct you."],["B","So a mix?"],["A","Exactly. Twenty minutes a day, every day. You get the hang of it by being consistent, not by studying six hours on Sunday."],["B","OK. I'd rather do twenty minutes than nothing."]],
+  qs:[
+   {q:"Why doesn't B take classes?",o:["They are expensive","They are at 7 a.m.","They are online"],a:1},
+   {q:"How did A learn?",o:["By watching series with subtitles","By living abroad","By reading books"],a:0},
+   {q:"What does A recommend?",o:["Six hours on Sundays","Only videos","Twenty minutes every day"],a:2}],
+  dict:"You get the hang of it by being consistent."},
+ practice:[
+  {q:"I'd rather ___ at home tonight.",o:["to stay","stay","staying"],a:1},
+  {q:"I'd prefer ___ a private lesson.",o:["take","to take","taking"],a:1},
+  {q:"She improved ___ reading every day.",o:["by","for","with"],a:0},
+  {q:"I'd rather walk ___ take the bus.",o:["that","to","than"],a:2}],
+ speaking:["Say three things you would rather do than study grammar, and explain why.","Explain how you learned a skill, using by + -ing three times.","Compare online learning and classroom learning. Which do you prefer?"]
+},
+{
+ n:9,pages:"58–63",title:"Getting things done",
+ topics:"Everyday services; recommendations; self-improvement. Speaking: talking about things you need to have done, asking for and giving advice or suggestions.",
+ grammar:[
+  {h:"get or have something done",
+   rule:"Use <b>get / have + object + past participle</b> when another person does the work for you.",
+   ex:["I need to <em>get my hair cut</em>.","Where can I <em>have this jacket cleaned</em>?","We're <em>having our kitchen painted</em> next week.","I <em>got my laptop repaired</em> for fifty dollars."],
+   note:"Word order matters: get my hair cut, not get cut my hair."},
+  {h:"Making suggestions",
+   rule:"Suggest with <b>You could...</b>, <b>Why don't you...?</b>, <b>Have you thought about + -ing?</b>, <b>It might be a good idea to...</b>",
+   ex:["<em>You could</em> try the shop on Fifth Street.","<em>Why don't you</em> ask for a quote first?","<em>Have you thought about</em> going to a tailor?","<em>It might be a good idea to</em> book an appointment."],
+   note:"Negative questions sound friendly and natural: Why don't you...? Couldn't you...?"}
+ ],
+ vocab:[["dry cleaner's","a shop that cleans clothes"],["repair shop","a place where things are fixed"],["appointment","a fixed time to meet a professional"],["deliver","bring something to your address"],["quote","a price given before the work"],["tailor","a person who makes or fixes clothes"],["recommend","say that something is good"],["service","work done for a customer"]],
+ listening:{title:"New in town",
+  script:[["A","I moved here two weeks ago and I need a hundred things done."],["B","Like what?"],["A","I need to get my suit cleaned, and my glasses are broken."],["B","There's a good dry cleaner's next to the bank. They deliver, too."],["A","Perfect. And the glasses?"],["B","Why don't you go to the optician in the shopping center? I had mine repaired there for free."],["A","Great. One more thing: where can I have a key copied?"],["B","The hardware store on the corner. But go before six, they close early."]],
+  qs:[
+   {q:"What does A need to get cleaned?",o:["A jacket","A suit","A carpet"],a:1},
+   {q:"What is good about the dry cleaner's?",o:["It's cheap","It's open at night","It delivers"],a:2},
+   {q:"When does the hardware store close?",o:["Early, before six","At eight","On Sundays"],a:0}],
+  dict:"Where can I have a key copied?"},
+ practice:[
+  {q:"I need to get my car ___.",o:["repair","repaired","repairing"],a:1},
+  {q:"Where can I ___ this printed?",o:["have","having","to have"],a:0},
+  {q:"___ you thought about moving?",o:["Have","Did","Would"],a:0},
+  {q:"Why don't you ___ an appointment?",o:["to make","making","make"],a:2}],
+ speaking:["List five things you need to get done this month.","Give advice to a friend who has just arrived in your city.","Role-play: ask for a quote to have something repaired."]
+},
+{
+ n:10,pages:"64–69",title:"A matter of time",
+ topics:"Historic events and people; biography; the future. Speaking: talking about historic events, talking about things to be accomplished in the future.",
+ grammar:[
+  {h:"Referring to time in the past",
+   rule:"<b>during / in</b> + a period, <b>ago</b> after a period, <b>from ... to</b> for a start and an end, <b>for</b> + a length of time, <b>since</b> + a point in time.",
+   ex:["Many things changed <em>during</em> the 1990s.","The company was founded <em>in</em> 1998.","She graduated three years <em>ago</em>.","He worked there <em>from</em> 2015 <em>to</em> 2021.","I've lived here <em>for</em> five years / <em>since</em> 2021."],
+   note:"For + duration (for two months). Since + starting point (since March)."},
+  {h:"Predicting the future",
+   rule:"<b>will</b> for a simple prediction, <b>will be + -ing</b> for something in progress at a future moment, <b>will have + past participle</b> for something finished before a future point.",
+   ex:["Most cars <em>will be</em> electric in twenty years.","This time next year I <em>'ll be working</em> in another country.","By 2030 we <em>'ll have replaced</em> most of these machines.","By the time you arrive, I <em>'ll have finished</em> the report."],
+   note:"Future perfect usually appears with by + a future time."}
+ ],
+ vocab:[["decade","ten years"],["century","one hundred years"],["invention","something created for the first time"],["achievement","something difficult you managed to do"],["launch","start or present something new"],["generation","people born around the same time"],["milestone","an important moment"],["era","a long historical period"]],
+ listening:{title:"How work has changed",
+  script:[["A","I've been in this company since 2012. Everything is different now."],["B","In what way?"],["A","During the first years, we printed everything. Paper everywhere."],["B","And now?"],["A","Now most of it is automatic. Two years ago we replaced the old system."],["B","Where do you think we'll be in ten years?"],["A","By 2036 I think we'll have automated almost all the reports."],["B","And people?"],["A","People will be doing the interesting part: deciding what the numbers mean."]],
+  qs:[
+   {q:"How long has A worked there?",o:["Since 2012","For two years","Since 2036"],a:0},
+   {q:"What happened two years ago?",o:["A got promoted","They replaced the old system","The company moved"],a:1},
+   {q:"What does A predict for people?",o:["They will lose all their jobs","They will print more","They will interpret the numbers"],a:2}],
+  dict:"By 2036 I think we'll have automated almost all the reports."},
+ practice:[
+  {q:"I've worked here ___ 2019.",o:["for","since","during"],a:1},
+  {q:"She left the company two years ___.",o:["ago","before","since"],a:0},
+  {q:"This time tomorrow I ___ flying to Lima.",o:["will","will be","will have"],a:1},
+  {q:"By June we ___ finished the project.",o:["will have","will be","will been"],a:0}],
+ speaking:["Describe your professional life using for, since, ago and from...to.","Make three predictions about your city in 2040.","Say what you will have achieved by this time next year."]
+},
+{
+ n:11,pages:"72–77",title:"Rites of passage",
+ topics:"Milestones and turning points; behavior and personality; regrets. Speaking: describing milestones, turning points, regrets and hypothetical situations.",
+ grammar:[
+  {h:"Time clauses",
+   rule:"Join two events with <b>before, after, once, the moment, as soon as, until, by the time</b>. The time clause can go first (with a comma) or second.",
+   ex:["<em>Once</em> I moved out, I understood how much things cost.","<em>The moment</em> I saw the offer, I knew I'd accept it.","I didn't feel like an adult <em>until</em> I paid my own rent.","<em>By the time</em> she was thirty, she had started two companies."],
+   note:"After a time clause use the present for the future: As soon as I finish, I'll call you (not I will finish)."},
+  {h:"Regrets and hypothetical past",
+   rule:"Regret: <b>should (not) have + past participle</b>. Imagine a different past: <b>if + past perfect, would/could have + past participle</b>.",
+   ex:["I <em>should have studied</em> more languages when I was younger.","I <em>shouldn't have sold</em> that apartment.","<em>If I had taken</em> that job, I <em>would have moved</em> to Madrid.","<em>If she hadn't missed</em> the flight, she <em>could have started</em> a week earlier."],
+   note:"This is the third conditional. Both parts talk about a past that did not happen."}
+ ],
+ vocab:[["milestone","an important life event"],["turning point","the moment everything changed"],["graduate","finish your studies"],["move out","leave your parents' home"],["get engaged","promise to marry someone"],["retire","stop working at the end of a career"],["take a risk","do something with a possible bad result"],["regret","wish you had acted differently"]],
+ listening:{title:"A decision to move abroad",
+  script:[["A","Do you ever regret moving to Canada?"],["B","Sometimes. The moment I landed, I felt completely alone."],["A","How long did that last?"],["B","Until I found a job, more or less. Six months."],["A","Would you do it again?"],["B","Yes, but I should have learned more English before leaving. That was my mistake."],["A","Would things have been easier?"],["B","Much easier. If I had spoken better English, I could have started working immediately."]],
+  qs:[
+   {q:"How did B feel on arrival?",o:["Excited","Completely alone","Angry"],a:1},
+   {q:"When did the feeling end?",o:["After a week","When family visited","When B found a job"],a:2},
+   {q:"What is B's regret?",o:["Not learning more English first","Choosing the wrong city","Selling the house"],a:0}],
+  dict:"If I had spoken better English, I could have started working immediately."},
+ practice:[
+  {q:"___ I graduated, I started working.",o:["Until","As soon as","By the time to"],a:1},
+  {q:"I ___ have said that. I'm sorry.",o:["shouldn't","wouldn't","didn't"],a:0},
+  {q:"If I ___ studied, I would have passed.",o:["have","had","would have"],a:1},
+  {q:"I'll call you as soon as I ___.",o:["will arrive","arrive","arrived"],a:1}],
+ speaking:["Describe three turning points in your life using time clauses.","Say two things you should have done differently, and why.","Finish this: If I hadn't taken this job, I would have..."]
+},
+{
+ n:12,pages:"78–83",title:"Keys to success",
+ topics:"Qualities for success; successful businesses; advertising. Speaking: describing qualities for success, giving reasons, interviewing for a job, talking about ads and slogans.",
+ grammar:[
+  {h:"Purpose with infinitive clauses",
+   rule:"Use <b>to + verb</b> to explain purpose. Use <b>for + person/thing + to + verb</b> when you say who does it.",
+   ex:["<em>To succeed</em>, a business needs a clear message.","They lowered the price <em>to attract</em> young customers.","It's important <em>for a company to</em> answer complaints quickly.","<em>In order to</em> grow, they opened two more stores."],
+   note:"In order to is more formal than to and is common in writing."},
+  {h:"Giving reasons",
+   rule:"<b>because / since</b> + a full clause. <b>because of / due to / for</b> + a noun phrase. <b>The reason (why)... is that...</b>",
+   ex:["The café works <em>because</em> the staff remember your name.","<em>Since</em> the location is central, they get a lot of tourists.","They closed <em>due to</em> high rent.","<em>The reason</em> it succeeded <em>is that</em> nobody else offered delivery."],
+   note:"Due to is formal. In speech, because of is more natural."}
+ ],
+ vocab:[["slogan","a short phrase used in advertising"],["target audience","the people an ad is made for"],["brand","the name and image of a product"],["stand out","be clearly different and better"],["competitor","another company in the same market"],["launch","put a product on the market"],["feedback","opinions about your work"],["reliable","working well every time"]],
+ listening:{title:"Why the little café works",
+  script:[["A","There are four cafés on this street. Why is this one always full?"],["B","The reason is that they know their customers."],["A","How do you mean?"],["B","They remember your order. Since I started coming, I've never had to repeat it."],["A","That's a nice detail, but is it enough?"],["B","No. They also stayed open during the construction work, so people got used to coming here."],["A","And to stand out, they needed something different."],["B","Exactly. They deliver to the offices upstairs. Nobody else does that."]],
+  qs:[
+   {q:"What is the main reason B gives?",o:["Cheap prices","They know their customers","The music"],a:1},
+   {q:"What did the café do during the construction work?",o:["Closed for a month","Moved to another street","Stayed open"],a:2},
+   {q:"How does the café stand out?",o:["It delivers to the offices","It opens at 5 a.m.","It has free coffee"],a:0}],
+  dict:"The reason is that they know their customers."},
+ practice:[
+  {q:"___ succeed, you need patience.",o:["For","To","At"],a:1},
+  {q:"They closed ___ the pandemic.",o:["because","because of","since of"],a:1},
+  {q:"It's important ___ managers to listen.",o:["for","to","that"],a:0},
+  {q:"The reason we won ___ we prepared better.",o:["is that","is because of","that is"],a:0}],
+ speaking:["Name three qualities needed to succeed in your job and give reasons.","Invent a slogan for a small business and explain the target audience.","Answer this interview question out loud: Why should we hire you?"]
+},
+{
+ n:13,pages:"86–91",title:"What might have been",
+ topics:"Pet peeves; unexplained events; reactions; complicated situations and advice. Speaking: drawing conclusions, offering explanations, describing hypothetical events, giving advice.",
+ grammar:[
+  {h:"Past modals for degrees of certainty",
+   rule:"<b>must have</b> = I'm almost sure it happened. <b>may / might / could have</b> = it's possible. <b>can't / couldn't have</b> = I'm almost sure it didn't happen.",
+   ex:["She <em>must have forgotten</em> the meeting.","He <em>might have missed</em> the bus.","They <em>could have gone</em> to the wrong room.","He <em>can't have seen</em> my message; his phone was off."],
+   note:"In speech these sound like must've, might've, could've. Listen for the weak 've sound."},
+  {h:"Past modals for judgments and suggestions",
+   rule:"<b>should have</b> = the right thing to do (but it didn't happen). <b>could have</b> = a possible option. <b>would have</b> = what I would do in that situation.",
+   ex:["They <em>should have called</em> to say they were late.","You <em>could have asked</em> me for help.","I <em>would have said</em> something immediately.","She <em>shouldn't have sent</em> that email when she was angry."],
+   note:"Shouldn't have + past participle is the standard way to criticize a past action politely."}
+ ],
+ vocab:[["pet peeve","a small thing that annoys you a lot"],["assume","think something is true without proof"],["on purpose","intentionally"],["misunderstanding","when people understand differently"],["apologize","say sorry"],["awkward","uncomfortable, difficult socially"],["jump to conclusions","decide too fast"],["mess","a disordered or confused situation"]],
+ listening:{title:"Where is Andrés?",
+  script:[["A","Andrés never came to the meeting. That's strange."],["B","He must have forgotten. He's been really busy."],["A","He can't have forgotten. He sent me the agenda last night."],["B","Then he might have had a problem at home."],["A","Or he could have gone to the other office by mistake."],["B","That's possible. Anyway, someone should have called him."],["A","You're right. I shouldn't have assumed he wasn't interested."],["B","Let's not jump to conclusions. I'll message him now."]],
+  qs:[
+   {q:"Why does A say Andrés can't have forgotten?",o:["He sent the agenda last night","He is never late","He called this morning"],a:0},
+   {q:"What is one possible explanation?",o:["He resigned","He went to the other office","He is on holiday"],a:1},
+   {q:"What does A regret?",o:["Sending the agenda","Starting the meeting late","Assuming he wasn't interested"],a:2}],
+  dict:"I shouldn't have assumed he wasn't interested."},
+ practice:[
+  {q:"The lights are off. They ___ home.",o:["must have gone","should have gone","can have gone"],a:0},
+  {q:"He ___ seen you; he was asleep.",o:["must have","can't have","should have"],a:1},
+  {q:"You ___ told me! I was worried.",o:["should have","must have","might have"],a:0},
+  {q:"I don't know why she's late. She ___ the train.",o:["can't have missed","might have missed","should have missed"],a:1}],
+ speaking:["Describe three of your pet peeves and how you react.","Give two possible explanations for a friend who doesn't answer messages for a week.","Criticize a past decision politely using should have / shouldn't have."]
+},
+{
+ n:14,pages:"92–97",title:"Creative careers",
+ topics:"Movies; media and entertainment professions; processes. Speaking: describing how something is done or made, describing careers in film, TV, publishing, gaming and music.",
+ grammar:[
+  {h:"The passive to describe a process",
+   rule:"Describe steps with <b>is / are + past participle</b> and <b>modal + be + past participle</b>. Organize with first, then, after that, finally.",
+   ex:["First, the script <em>is written</em> and the actors <em>are chosen</em>.","Then the scenes <em>are filmed</em>, usually in a different order.","The sound <em>must be recorded</em> again in a studio.","Finally, the film <em>can be released</em> in cinemas."],
+   note:"In a process description we rarely say who does the action; the steps are what matter."},
+  {h:"Defining and non-defining relative clauses",
+   rule:"A <b>defining</b> clause says which one and has no commas. A <b>non-defining</b> clause adds extra information between commas, and cannot use <b>that</b>.",
+   ex:["The editor <em>who works on this series</em> is from Chile.","An editor is a person <em>that decides which scenes stay</em>.","My cousin, <em>who studied cinema</em>, works in post-production.","The film, <em>which cost 90 million dollars</em>, was a disaster."],
+   note:"If you remove a non-defining clause, the sentence still makes sense. Remove a defining clause and the meaning is lost."}
+ ],
+ vocab:[["script","the written text of a film"],["editing","choosing and joining the scenes"],["soundtrack","the music of a film"],["set","the place where scenes are filmed"],["director","the person who leads the film"],["release","make a film available to the public"],["budget","the money available for a project"],["crew","the technical team"]],
+ listening:{title:"An editor explains her job",
+  script:[["A","People think editing is just cutting. Is that true?"],["B","Not at all. Editing is where the story is really built."],["A","How does the process work?"],["B","First, all the material is copied and organized. That can take days."],["A","And then?"],["B","Then a first version is created, which is usually far too long. Three hours or more."],["A","Who decides what stays?"],["B","The director, who watches every version, has the final word. But the editor, who knows the material best, suggests the cuts."]],
+  qs:[
+   {q:"What does B say about editing?",o:["It's only cutting","It's where the story is built","It's the easiest job"],a:1},
+   {q:"What is the first step?",o:["Copying and organizing the material","Recording the music","Choosing actors"],a:0},
+   {q:"Who has the final word?",o:["The editor","The producer","The director"],a:2}],
+  dict:"First, all the material is copied and organized."},
+ practice:[
+  {q:"The scenes ___ filmed in Bogotá.",o:["are","is","were being"],a:0},
+  {q:"The music must ___ recorded again.",o:["been","be","being"],a:1},
+  {q:"My boss, ___ lives in Cali, is visiting.",o:["that","who","which"],a:1},
+  {q:"That's the app ___ we use for reports.",o:["who","what","that"],a:2}],
+ speaking:["Explain a process from your job in six passive sentences.","Describe three jobs in the film industry using relative clauses.","Describe your favorite film. Say how it was made if you know."]
+},
+{
+ n:15,pages:"100–105",title:"A law must be passed!",
+ topics:"Recommendations; opinions; community issues; controversial topics. Speaking: giving opinions for and against controversial topics, offering a different opinion, agreeing and disagreeing.",
+ grammar:[
+  {h:"Recommendations with passive modals",
+   rule:"Use <b>should be, ought to be, must be, has to be, has got to be + past participle</b> to say what needs to happen, without naming who does it.",
+   ex:["A law <em>should be passed</em> to control noise at night.","Something <em>has to be done</em> about the traffic.","Cyclists <em>ought to be given</em> a safe lane.","Phones <em>must not be used</em> during exams."],
+   note:"Must be and has got to be are stronger than should be and ought to be."},
+  {h:"Tag questions for opinions",
+   rule:"Add a short question at the end to invite agreement. A <b>positive sentence</b> takes a <b>negative tag</b>, and the opposite.",
+   ex:["Public transport is too expensive, <em>isn't it</em>?","They haven't fixed the road, <em>have they</em>?","We should recycle more, <em>shouldn't we</em>?","That law didn't work, <em>did it</em>?"],
+   note:"Match the auxiliary verb. With no auxiliary, use do / does / did."}
+ ],
+ vocab:[["ban","officially forbid something"],["fine","money you pay as a punishment"],["regulation","an official rule"],["enforce","make people obey a rule"],["campaign","organized actions for a cause"],["litter","rubbish in the street"],["curfew","a time when you must be at home"],["allowed","permitted"]],
+ listening:{title:"A radio call-in about e-scooters",
+  script:[["A","Our topic today: e-scooters in the city center. Line one, go ahead."],["B","Something has to be done. Yesterday one nearly hit my mother on the sidewalk."],["A","So you think they should be banned?"],["B","Not banned. But they ought to be limited to the bike lanes, and the rules have to be enforced."],["A","Fines, then?"],["B","Fines work, don't they? People change their behavior when it costs money."],["A","Some listeners disagree. They say scooters reduce traffic."],["B","They do, I accept that. But safety must be guaranteed first."]],
+  qs:[
+   {q:"What happened to B's mother?",o:["She fell off a scooter","A scooter nearly hit her","She was fined"],a:1},
+   {q:"What does B want?",o:["A total ban","Scooters limited to bike lanes","Free scooters"],a:1},
+   {q:"What does B accept about scooters?",o:["They are cheap","They are fun","They reduce traffic"],a:2}],
+  dict:"The rules have to be enforced."},
+ practice:[
+  {q:"Something must ___ about this problem.",o:["be done","do","been done"],a:0},
+  {q:"More trees ought ___ planted here.",o:["be","to be","being"],a:1},
+  {q:"This street is dangerous, ___?",o:["isn't it","is it","doesn't it"],a:0},
+  {q:"They didn't fix the light, ___?",o:["didn't they","did they","do they"],a:1}],
+ speaking:["Choose a problem in your city and give three recommendations with passive modals.","Give an opinion and invite agreement with three tag questions.","Disagree politely: I see your point, but..."]
+},
+{
+ n:16,pages:"106–111",title:"Reaching your goals",
+ topics:"Challenges; accomplishments; goals; inspirational sayings. Speaking: giving opinions about inspirational sayings, talking about the past and the future.",
+ grammar:[
+  {h:"Accomplishments: simple past and present perfect",
+   rule:"Use the <b>simple past</b> with a finished time (last year, in 2020). Use the <b>present perfect</b> when the time is unfinished or not mentioned.",
+   ex:["I <em>finished</em> my degree in 2019.","I <em>'ve learned</em> two programming languages so far.","She <em>has worked</em> in three countries.","We <em>launched</em> the product last March."],
+   note:"Present perfect with so far, up to now, already, never, in my life."},
+  {h:"Goals: future perfect and would like to have",
+   rule:"Use <b>will have + past participle</b> for something finished before a future point, and <b>would like to have + past participle</b> for an ambition.",
+   ex:["By next June I <em>'ll have finished</em> my master's.","In five years I <em>'ll have saved</em> enough to buy a flat.","I<em>'d like to have started</em> my own business by 35.","She <em>'d like to have published</em> a book before she's forty."],
+   note:"By + time answers the question until when. Compare: I'll finish in June vs. I'll have finished by June."}
+ ],
+ vocab:[["goal","something you want to achieve"],["achieve","succeed in getting something"],["challenge","a difficult but interesting task"],["overcome","successfully deal with a problem"],["give up","stop trying"],["deadline","the final date"],["progress","movement towards a goal"],["so far","until now"]],
+ listening:{title:"A five-year plan",
+  script:[["A","Tell me about something you've achieved this year."],["B","I've finished a data certification and I've changed jobs. Both in eight months."],["A","That's a lot. And where do you want to be in five years?"],["B","By then I'll have completed a master's degree, hopefully abroad."],["A","Anything else?"],["B","I'd like to have started a small side project too. Something of my own."],["A","What's the biggest challenge?"],["B","Time. I started this plan two years ago and I've already changed it three times."]],
+  qs:[
+   {q:"What has B achieved this year?",o:["A certification and a new job","A master's degree","A new company"],a:0},
+   {q:"What is B's five-year goal?",o:["To retire","To complete a master's","To move to another city"],a:1},
+   {q:"What is the biggest challenge?",o:["Money","Language","Time"],a:2}],
+  dict:"By then I'll have completed a master's degree."},
+ practice:[
+  {q:"I ___ my degree in 2018.",o:["have finished","finished","had finished"],a:1},
+  {q:"I ___ three books so far this year.",o:["read","was reading","have read"],a:2},
+  {q:"By December we ___ moved.",o:["will have","will","would have"],a:0},
+  {q:"I'd like ___ started a business by 40.",o:["have","to have","having"],a:1}],
+ speaking:["Talk for one minute about three things you have achieved so far this year.","Say what you will have done by this time next year. Use by + time three times.","Give your opinion about this saying: It's never too late to start."]
+}
+];
+
+let current = 0;
+let rate = 0.92;
+let currentAudio = null;
+const done = new Set();
+
+function pad(n){ return "u" + String(n).padStart(2,"0"); }
+
+function audioSrc(id){ return "audio/" + id + ".mp3"; }
+
+function stopAudio(){
+  if(currentAudio){ currentAudio.onended = null; currentAudio.onerror = null; currentAudio.pause(); currentAudio = null; }
+  document.querySelectorAll(".line.active").forEach(el => el.classList.remove("active"));
+}
+
+function playId(id, onEnd){
+  stopAudio();
+  const a = new Audio(audioSrc(id));
+  a.playbackRate = rate;
+  if(onEnd) a.onended = onEnd;
+  a.onerror = () => { if(onEnd) onEnd(); };
+  currentAudio = a;
+  a.play().catch(() => { if(onEnd) onEnd(); });
+}
+
+function playScript(unit){
+  stopAudio();
+  const up = pad(unit.n);
+  const lines = unit.listening.script;
+  let i = 0;
+  const step = () => {
+    document.querySelectorAll(".line.active").forEach(el => el.classList.remove("active"));
+    if(i >= lines.length) return;
+    const el = document.querySelector('.line[data-i="'+i+'"]');
+    if(el) el.classList.add("active");
+    playId(up + "-l" + i, () => { i++; setTimeout(step, 200); });
+  };
+  step();
+}
+
+function normalize(s){
+  return s.toLowerCase().replace(/[.,!?;:'"’]/g,"").replace(/\s+/g," ").trim();
+}
+
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function buildRail(){
+  const rail = document.getElementById("rail");
+  rail.innerHTML = "";
+  UNITS.forEach((u,i)=>{
+    const b = document.createElement("button");
+    b.className = "chip" + (done.has(i) ? " done" : "");
+    b.setAttribute("aria-current", i === current ? "true" : "false");
+    b.innerHTML = '<span class="n">' + String(u.n).padStart(2,"0") + '</span><span class="label">' + esc(u.title) + '</span>';
+    b.onclick = () => { current = i; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+    rail.appendChild(b);
+  });
+}
+
+function render(){
+  const u = UNITS[current];
+  const up = pad(u.n);
+  const m = document.getElementById("main");
+  let h = "";
+
+  h += '<div class="unit-head">' +
+    '<div class="eyebrow"><span>Unit ' + u.n + '</span><span class="pages">Pages ' + u.pages + '</span></div>' +
+    '<h1>' + esc(u.title) + '</h1>' +
+    '<p class="topics">' + esc(u.topics) + '</p></div>';
+
+  h += '<section><h2>Grammar</h2>';
+  u.grammar.forEach((g,gi)=>{
+    h += '<div class="card"><h3>' + esc(g.h) + '</h3><p class="rule">' + g.rule + '</p><ul class="ex">';
+    g.ex.forEach((e,ei)=>{
+      h += '<li><button class="say" data-audio="' + up + '-g' + gi + '-e' + ei + '" title="Listen">▶</button><span>' + e + '</span></li>';
+    });
+    h += '</ul>' + (g.note ? '<p class="note">' + g.note + '</p>' : '') + '</div>';
+  });
+  h += '</section>';
+
+  h += '<section><h2>Vocabulary</h2><div class="vocab">';
+  u.vocab.forEach((v,vi)=>{
+    h += '<div class="w"><button class="say" data-audio="' + up + '-v' + vi + '" title="Listen">▶</button><span><strong>' + esc(v[0]) + '</strong><span>' + esc(v[1]) + '</span></span></div>';
+  });
+  h += '</div></section>';
+
+  h += '<section><h2>Listening lab</h2><div class="lab">' +
+    '<div class="lab-bar"><span class="title">' + esc(u.listening.title) + '</span>' +
+    '<button class="btn" id="playAll">Play conversation</button>' +
+    '<button class="btn ghost" id="stopAll">Stop</button>' +
+    '<button class="btn ghost" id="toggleScript">Show transcript</button></div>' +
+    '<div class="script hidden" id="script">';
+  u.listening.script.forEach((l,i)=>{
+    h += '<div class="line" data-i="' + i + '" data-audio="' + up + '-l' + i + '"><span class="sp">' + l[0] + '</span><span class="t">' + esc(l[1]) + '</span></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card" style="margin-top:16px"><h3>Comprehension</h3><div id="lq">';
+  u.listening.qs.forEach((q,i)=>{
+    h += '<div class="q"><p><span class="num">' + (i+1) + '</span>' + esc(q.q) + '</p><div class="opts">';
+    q.o.forEach((o,oi)=>{ h += '<button class="opt" data-set="l" data-q="' + i + '" data-o="' + oi + '">' + esc(o) + '</button>'; });
+    h += '</div></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><h3>Dictation</h3><p class="rule" style="margin-bottom:12px">Listen and write the sentence. Punctuation is not important.</p>' +
+    '<div class="dictation"><button class="btn light" id="dictPlay">Play sentence</button>' +
+    '<input id="dictInput" type="text" placeholder="Type what you hear" autocomplete="off">' +
+    '<button class="btn" id="dictCheck">Check</button></div><p class="verdict" id="dictVerdict"></p></div>';
+  h += '</section>';
+
+  h += '<section><h2>Practice</h2><div class="card"><div id="pq">';
+  u.practice.forEach((q,i)=>{
+    h += '<div class="q"><p><span class="num">' + (i+1) + '</span>' + esc(q.q) + '</p><div class="opts">';
+    q.o.forEach((o,oi)=>{ h += '<button class="opt" data-set="p" data-q="' + i + '" data-o="' + oi + '">' + esc(o) + '</button>'; });
+    h += '</div></div>';
+  });
+  h += '</div></div></section>';
+
+  h += '<section><h2>Speaking tasks</h2><div class="card"><ul class="tasks">';
+  u.speaking.forEach(t=>{ h += '<li>' + esc(t) + '</li>'; });
+  h += '</ul></div>';
+
+  h += '<div class="footbar">' +
+    (current > 0 ? '<button class="btn light" id="prev">← Unit ' + UNITS[current-1].n + '</button>' : '') +
+    '<button class="btn light" id="mark">' + (done.has(current) ? "Marked as studied" : "Mark unit as studied") + '</button>' +
+    '<span class="spacer"></span>' +
+    (current < UNITS.length-1 ? '<button class="btn" id="next">Unit ' + UNITS[current+1].n + ' →</button>' : '') +
+    '</div></section>';
+
+  m.innerHTML = h;
+  wire(u);
+  buildRail();
+}
+
+function wire(u){
+  const up = pad(u.n);
+  document.querySelectorAll(".say[data-audio]").forEach(b=>{
+    b.onclick = () => playId(b.getAttribute("data-audio"));
+  });
+  document.querySelectorAll(".line").forEach(l=>{
+    l.onclick = () => {
+      stopAudio();
+      l.classList.add("active");
+      playId(l.getAttribute("data-audio"), () => l.classList.remove("active"));
+    };
+  });
+  document.getElementById("playAll").onclick = () => playScript(u);
+  document.getElementById("stopAll").onclick = stopAudio;
+  const sc = document.getElementById("script");
+  const tg = document.getElementById("toggleScript");
+  tg.onclick = () => {
+    sc.classList.toggle("hidden");
+    tg.textContent = sc.classList.contains("hidden") ? "Show transcript" : "Hide transcript";
+  };
+  document.getElementById("dictPlay").onclick = () => playId(up + "-dict");
+  document.getElementById("dictCheck").onclick = () => {
+    const v = document.getElementById("dictInput").value;
+    const out = document.getElementById("dictVerdict");
+    if(!v.trim()){ out.className = "verdict"; out.textContent = "Type the sentence first."; return; }
+    if(normalize(v) === normalize(u.listening.dict)){
+      out.className = "verdict ok";
+      out.textContent = "Correct.";
+    } else {
+      out.className = "verdict no";
+      out.textContent = "Not yet. The sentence was: " + u.listening.dict;
+    }
+  };
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.onclick = () => {
+      const set = b.getAttribute("data-set");
+      const qi = +b.getAttribute("data-q");
+      const oi = +b.getAttribute("data-o");
+      const q = set === "l" ? u.listening.qs[qi] : u.practice[qi];
+      const group = b.parentElement.querySelectorAll(".opt");
+      group.forEach(x=>{
+        x.disabled = true;
+        if(+x.getAttribute("data-o") === q.a) x.classList.add("right");
+      });
+      if(oi !== q.a) b.classList.add("wrong");
+    };
+  });
+  const p = document.getElementById("prev"), n = document.getElementById("next");
+  if(p) p.onclick = () => { stopAudio(); current--; render(); window.scrollTo({top:0}); };
+  if(n) n.onclick = () => { stopAudio(); current++; render(); window.scrollTo({top:0}); };
+  document.getElementById("mark").onclick = () => {
+    if(done.has(current)) done.delete(current); else done.add(current);
+    render();
+  };
+}
+
+document.getElementById("rate").addEventListener("input", e => {
+  rate = +e.target.value;
+  document.getElementById("rateVal").textContent = rate.toFixed(2);
+  if(currentAudio) currentAudio.playbackRate = rate;
+});
+
+render();
+</script>
+</body>
+</html>
